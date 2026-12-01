@@ -8,6 +8,7 @@ Whole-jacket wave and current loads for our hydrodynamic loading coursework. We 
 | --- | --- | --- |
 | **Part 2(a)** | **[part2a.py](part2a.py)** | Horizontal resultant, governing headings and phase, member contributions and plots. |
 | **Part 2(b)** | **[part2b.py](part2b.py)** | Vertical forces, foundation compression, cycle means and semi-ranges, governing headings and phase. |
+| **Part 3(a)** | **[part3a/part3a.py](part3a/part3a.py)** | Peak seabed overturning moment at 40 m, with and without steady buoyancy, and the governing headings and phase for each. |
 | Part 1(a-d) | [jacket-wave-loading](https://github.com/olgarozturk1/jacket-wave-loading) | Separate drag and inertia forces on individual members. |
 
 [Methods and result tables](REPORT_MAP.md) lists the numerical settings and reference cases. [The Part 2(a) explanation](docs/Hydro%20CW%20Part%202%20-%20a.pdf) introduces the search and visualisation.
@@ -23,7 +24,7 @@ The Part 2(b) reference case at headings 135°/135° and phase 266.5358° gives 
 
 ## Run the calculations
 
-Use Python 3.10 or later with NumPy and Matplotlib. From the downloaded repository:
+Use Python 3.10 or later. From the downloaded repository:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -32,6 +33,8 @@ python part2b.py
 ```
 
 In Spyder, open either main file and run the whole script. Each search prints its progress, result tables and spatial refinement check. In Part 2(a), closing the first plot windows allows the separate 3D surface plot to open.
+
+For Part 3(a), run `python part3a/part3a.py` from the same folder. The [moment model](part3a/part3_model.py) integrates the signed member and exposed-base moments about the seabed footprint centre. The search maximises the wave–current moment and the total including steady buoyancy independently, giving **238.19 MN·m** and **236.50 MN·m** respectively.
 
 The optional [Part 2(b) checks](verify_part2b.py) cover no-flow equilibrium, current-only forces, wetting limits and reference cases:
 
