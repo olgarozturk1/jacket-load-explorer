@@ -1,0 +1,163 @@
+
+PART 3 - 40 m WATER DEPTH
+40.0 m coarse search: 10/60 wave headings
+40.0 m coarse search: 20/60 wave headings
+40.0 m coarse search: 30/60 wave headings
+40.0 m coarse search: 40/60 wave headings
+40.0 m coarse search: 50/60 wave headings
+40.0 m coarse search: 60/60 wave headings
+40 m | Wave-current moment | candidate 1/8
+40 m | Wave-current moment | candidate 2/8
+40 m | Wave-current moment | candidate 3/8
+40 m | Wave-current moment | candidate 4/8
+40 m | Wave-current moment | candidate 5/8
+40 m | Wave-current moment | candidate 6/8
+40 m | Wave-current moment | candidate 7/8
+40 m | Wave-current moment | candidate 8/8
+40 m | Moment including buoyancy | candidate 1/6
+40 m | Moment including buoyancy | candidate 2/6
+40 m | Moment including buoyancy | candidate 3/6
+40 m | Moment including buoyancy | candidate 4/6
+40 m | Moment including buoyancy | candidate 5/6
+40 m | Moment including buoyancy | candidate 6/6
+40 m | Minimum corner compression | candidate 1/8
+40 m | Minimum corner compression | candidate 2/8
+40 m | Minimum corner compression | candidate 3/8
+40 m | Minimum corner compression | candidate 4/8
+40 m | Minimum corner compression | candidate 5/8
+40 m | Minimum corner compression | candidate 6/8
+40 m | Minimum corner compression | candidate 7/8
+40 m | Minimum corner compression | candidate 8/8
+40 m | Maximum corner compression | candidate 1/8
+40 m | Maximum corner compression | candidate 2/8
+40 m | Maximum corner compression | candidate 3/8
+40 m | Maximum corner compression | candidate 4/8
+40 m | Maximum corner compression | candidate 5/8
+40 m | Maximum corner compression | candidate 6/8
+40 m | Maximum corner compression | candidate 7/8
+40 m | Maximum corner compression | candidate 8/8
+40 m | Maximum horizontal/downward ratio | candidate 1/8
+40 m | Maximum horizontal/downward ratio | candidate 2/8
+40 m | Maximum horizontal/downward ratio | candidate 3/8
+40 m | Maximum horizontal/downward ratio | candidate 4/8
+40 m | Maximum horizontal/downward ratio | candidate 5/8
+40 m | Maximum horizontal/downward ratio | candidate 6/8
+40 m | Maximum horizontal/downward ratio | candidate 7/8
+40 m | Maximum horizontal/downward ratio | candidate 8/8
+
+Each row is maximised/minimised separately.
+Quantity                                     Value       Wave    Current      Phase
+Wave-current moment                     238.187324    179.555    179.940     34.640 MN m
+Moment including buoyancy               236.496588    180.350    180.635     34.220 MN m
+Minimum corner compression                7.686551    135.000    135.000     69.470 MN
+Maximum corner compression               18.547635    315.000    315.000     77.900 MN
+Maximum horizontal/downward ratio         0.174080    179.390    179.580     38.005 ratio
+
+Member contributions at the peak including buoyancy (MN m)
+Columns                184.602965
+Lower beams              3.270474
+xz diagonals            18.978486
+yz diagonals            25.412383
+Upper beams              0.000000
+Base pressure            4.232251
+Sum                    236.496558
+
+Integration check at the five selected heading/phase combinations
+Points       Wave moment   With buoyancy   Min corner   Max corner   FH/N
+   513    238.187909    236.497173      7.686537     18.547649      0.174080
+  1025    238.187441    236.496705      7.686548     18.547638      0.174080
+  2049    238.187324    236.496588      7.686551     18.547635      0.174080
+  4097    238.187294    236.496558      7.686551     18.547634      0.174080
+
+Corner compression at the minimum-corner case (MN)
+Corner ( 0,  0)   13.038604
+Corner ( 0, 30)   18.390657
+Corner (30,  0)   7.686551
+Corner (30, 30)   13.038604
+
+PART 3 - 42 m WATER DEPTH
+42.0 m coarse search: 10/60 wave headings
+42.0 m coarse search: 20/60 wave headings
+42.0 m coarse search: 30/60 wave headings
+42.0 m coarse search: 40/60 wave headings
+42.0 m coarse search: 50/60 wave headings
+42.0 m coarse search: 60/60 wave headings
+42 m | Wave-current moment | candidate 1/8
+42 m | Wave-current moment | candidate 2/8
+42 m | Wave-current moment | candidate 3/8
+42 m | Wave-current moment | candidate 4/8
+42 m | Wave-current moment | candidate 5/8
+42 m | Wave-current moment | candidate 6/8
+42 m | Wave-current moment | candidate 7/8
+42 m | Wave-current moment | candidate 8/8
+42 m | Moment including buoyancy | candidate 1/6
+42 m | Moment including buoyancy | candidate 2/6
+42 m | Moment including buoyancy | candidate 3/6
+42 m | Moment including buoyancy | candidate 4/6
+42 m | Moment including buoyancy | candidate 5/6
+42 m | Moment including buoyancy | candidate 6/6
+42 m | Minimum corner compression | candidate 1/8
+42 m | Minimum corner compression | candidate 2/8
+42 m | Minimum corner compression | candidate 3/8
+42 m | Minimum corner compression | candidate 4/8
+42 m | Minimum corner compression | candidate 5/8
+42 m | Minimum corner compression | candidate 6/8
+42 m | Minimum corner compression | candidate 7/8
+42 m | Minimum corner compression | candidate 8/8
+42 m | Maximum corner compression | candidate 1/8
+42 m | Maximum corner compression | candidate 2/8
+42 m | Maximum corner compression | candidate 3/8
+42 m | Maximum corner compression | candidate 4/8
+42 m | Maximum corner compression | candidate 5/8
+42 m | Maximum corner compression | candidate 6/8
+42 m | Maximum corner compression | candidate 7/8
+42 m | Maximum corner compression | candidate 8/8
+42 m | Maximum horizontal/downward ratio | candidate 1/8
+42 m | Maximum horizontal/downward ratio | candidate 2/8
+42 m | Maximum horizontal/downward ratio | candidate 3/8
+42 m | Maximum horizontal/downward ratio | candidate 4/8
+42 m | Maximum horizontal/downward ratio | candidate 5/8
+42 m | Maximum horizontal/downward ratio | candidate 6/8
+42 m | Maximum horizontal/downward ratio | candidate 7/8
+42 m | Maximum horizontal/downward ratio | candidate 8/8
+
+Each row is maximised/minimised separately.
+Quantity                                     Value       Wave    Current      Phase
+Wave-current moment                     306.008561    179.465    179.975     29.835 MN m
+Moment including buoyancy               304.723947    179.640    180.145     29.740 MN m
+Minimum corner compression                6.109373    134.995    135.000     72.615 MN
+Maximum corner compression               19.788962    314.985    314.995     81.975 MN
+Maximum horizontal/downward ratio         0.201069    179.330    179.600     32.960 ratio
+
+Member contributions at the peak including buoyancy (MN m)
+Columns                193.565913
+Lower beams              3.028687
+xz diagonals            20.109154
+yz diagonals            24.762668
+Upper beams             58.488759
+Base pressure            4.768711
+Sum                    304.723891
+
+Integration check at the five selected heading/phase combinations
+Points       Wave moment   With buoyancy   Min corner   Max corner   FH/N
+   513    306.009273    304.724644      6.109359     19.788997      0.201070
+  1025    306.008694    304.724075      6.109369     19.788970      0.201069
+  2049    306.008561    304.723947      6.109373     19.788962      0.201069
+  4097    306.008504    304.723891      6.109374     19.788960      0.201069
+
+Corner compression at the minimum-corner case (MN)
+Corner ( 0,  0)   12.847023
+Corner ( 0, 30)   19.585574
+Corner (30,  0)   6.109374
+Corner (30, 30)   12.847925
+
+PART 3(b)(ii) - MEMBER COMPARISON AT EACH DEPTH'S TOTAL PEAK
+Member group                 40 m         42 m       Change
+Columns                184.602965   193.565913     8.962948
+Lower beams              3.270474     3.028687    -0.241787
+xz diagonals            18.978486    20.109154     1.130669
+yz diagonals            25.412383    24.762668    -0.649715
+Upper beams              0.000000    58.488759    58.488759
+Base pressure            4.232251     4.768711     0.536460
+Total (MN m)           236.496558   304.723891    68.227333
+Increase: 28.849 percent

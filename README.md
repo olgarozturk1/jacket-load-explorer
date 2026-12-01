@@ -9,6 +9,7 @@ Whole-jacket wave and current loads for our hydrodynamic loading coursework. We 
 | **Part 2(a)** | **[part2a.py](part2a.py)** | Horizontal resultant, governing headings and phase, member contributions and plots. |
 | **Part 2(b)** | **[part2b.py](part2b.py)** | Vertical forces, foundation compression, cycle means and semi-ranges, governing headings and phase. |
 | **Part 3(a)** | [Single-file NumPy script](part3a/part3a_numpy.py) | Peak seabed overturning moment at 40 m, with and without steady buoyancy, and the governing headings and phase for each. |
+| **Parts 3(b) and 3(c)** | [Single-file NumPy script](part3b/part3bc_numpy.py) | 40 m and 42 m overturning moments, member contributions, corner compression and horizontal/downward force ratio. |
 | Part 1(a-d) | [jacket-wave-loading](https://github.com/olgarozturk1/jacket-wave-loading) | Separate drag and inertia forces on individual members. |
 
 [Methods and result tables](REPORT_MAP.md) lists the numerical settings and reference cases. [The Part 2(a) explanation](docs/Hydro%20CW%20Part%202%20-%20a.pdf) introduces the search and visualisation.
@@ -35,6 +36,8 @@ python part2b.py
 In Spyder, open either main file and run the whole script. Each search prints its progress, result tables and spatial refinement check. In Part 2(a), closing the first plot windows allows the separate 3D surface plot to open.
 
 For Part 3(a) in Spyder, download [part3a_numpy.py](part3a/part3a_numpy.py), open it and press **F5**. This single file uses NumPy 2.0 or later. It uses sampled linear interpolation for the wave number and wetted length, trapezoidal integration, and a grid search with progressively smaller heading and phase steps. The final step is 0.005 degrees with 2049 points per member, followed by an integration check up to 4097 points. The search maximises the wave-current moment and the total including steady buoyancy independently, giving **238.19 MN·m** and **236.50 MN·m** respectively. Run it from the repository root with `python part3a/part3a_numpy.py`.
+
+For Parts 3(b) and 3(c), download [part3bc_numpy.py](part3b/part3bc_numpy.py) and run the whole file in Spyder. It also needs only NumPy 2.0 or later and no helper files. It searches both water depths independently, using the same sampling, interpolation and trapezoidal methods. The raised-water calculation caps each diagonal at its physical endpoint and accounts for partial immersion of the upper beams. The total moments including buoyancy are **236.50 MN·m at 40 m** and **304.72 MN·m at 42 m**, matching the reviewed calculations to the reported precision. The full run and integration checks are in [part3bc_numpy_results.txt](part3b/part3bc_numpy_results.txt). Small changes in the reported angles can occur between equally high symmetric peaks or different refinement methods. From the repository root, run `python part3b/part3bc_numpy.py`.
 
 The earlier [SciPy version](part3a/part3a_spyder.py) and [two-file implementation](part3a/part3a.py) are also available.
 
