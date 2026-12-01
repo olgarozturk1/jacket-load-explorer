@@ -2,6 +2,8 @@
 
 Parts 2(a) and 2(b): horizontal and vertical loading on the whole jacket under waves and current. The interactive 3D viewer illustrates the horizontal load from Part 2(a).
 
+**[Calculation coverage and report checks](REPORT_MAP.md)** explains which files support the report, which results have been reproduced, and which original calculation files are still needed. The individual-member calculations for Part 1 are in [jacket-wave-loading](https://github.com/olgarozturk1/jacket-wave-loading). The separate `bridge-deck-cfd` project is unrelated to this jacket coursework.
+
 ## Start here: Main results — Part 2(a)
 
 **[Read the explanation and main results (PDF)](docs/Hydro%20CW%20Part%202%20-%20a.pdf)**
@@ -10,17 +12,21 @@ Parts 2(a) and 2(b): horizontal and vertical loading on the whole jacket under w
 
 This is the main calculation for Part 2(a). It finds and prints the largest horizontal load, the corresponding wave and current directions, the phase, and the force contributions from each member group. Run it in Spyder, or follow [the running instructions below](#run-the-calculation).
 
+The refined search gives **9.079650 MN**, reported as **9.080 MN**, at wave heading **179.65 degrees**, current heading **179.80 degrees**, and origin phase **37.75 degrees**. These match Tables 8 and 9 of the group draft reviewed on 1 December 2026. The PDF linked above is the earlier explanatory note; the code and report map identify the current calculation.
+
 ## Main results — Part 2(b)
 
 **[Run this file: part2b.py](part2b.py)**
 
 This is the main calculation for Part 2(b). It uses NumPy sampling, interpolation, trapezoidal integration and progressively finer search grids, following the same numerical approach as Part 2(a).
 
-For the supplied inputs, the largest downward foundation load found is **53.6927 MN**, including weight, constant SWL buoyancy, vertical drag and vertical inertia. The refined grid gives wave heading **353.25°**, current heading **344.55°**, and reference phase **151.335°**. These are numerical search results under the stated assumptions.
+The 1 December update implements the exposed-column-base model described in the latest report: it includes oscillatory pressure on all four column bases and uses a **26 m clear span** for lower-beam buoyancy. The previous public calculation omitted this pressure and used 30 m beam lengths in its buoyancy estimate; its **53.6927 MN** result therefore belongs to an older model.
+
+The updated model gives a maximum downward foundation load of approximately **54.70 MN**, including weight, constant SWL buoyancy, member drag, member inertia and column-base pressure. A governing case is following waves and current at **135 degrees**, near origin phase **266.54 degrees**. This implementation reconstructs the report's stated equations; it is not presented as the original script used by the report's other authors. See [REPORT_MAP.md](REPORT_MAP.md) for validation and remaining report corrections.
 
 The script prints the contributions at that same instant, cycle means and semi-ranges, both signed extremes and their phases, member-group contributions, and a spatial accuracy check. Cycle statistics are evaluated at the selected heading pair. It also plots the vertical force histories and a map of cycle-maximum compression against wave and current headings.
 
-Vertical drag and inertia are positive upwards. Foundation compression is positive downwards: **C = W − B − F_D,z − F_I,z**, where W and B are positive magnitudes. Semi-range means (maximum − minimum)/2; it need not describe a symmetric oscillation about the mean.
+Vertical fluid forces are positive upwards. Foundation compression is positive downwards: **C = W - B - F_D,z - F_I,z - F_base**, where W and B are positive magnitudes and the three time-varying terms are signed. Semi-range means (maximum - minimum)/2; it need not describe a symmetric oscillation about the mean.
 
 ## Interactive viewer and downloads
 
@@ -36,7 +42,10 @@ Drag to rotate, scroll to zoom, choose a viewpoint, and play or select a phase. 
 | --- | --- |
 | [Hydro CW Part 2 - a.pdf](docs/Hydro%20CW%20Part%202%20-%20a.pdf) | Explanation of the search, assumptions, main results and spatial refinement check. |
 | **[part2a.py](part2a.py)** | **Main results — run this file for Part 2(a).** Includes the maximum-load search, results and plots. |
-| **[part2b.py](part2b.py)** | **Main results — run this file for Part 2(b).** Vertical loads, constant buoyancy, maximum foundation compression, cycle statistics and plots. |
+| **[part2b.py](part2b.py)** | **Main results — run this file for Part 2(b).** Vertical member loads, column-base pressure, constant buoyancy, maximum foundation compression, cycle statistics and plots. |
+| [REPORT_MAP.md](REPORT_MAP.md) | Report-to-code coverage, checked results and outstanding source requests. |
+| [verify_part2b.py](verify_part2b.py) | Physical-limit and report-result checks; optional full independent-heading search. |
+| [Part 2(b) verification results](results/part2b_verification.json) | Measured results, spatial refinement and the checked source-file hash. |
 | `build_viewer.py` | Recalculates the phase-dependent data using `part2a.py` and builds the interactive HTML. |
 | `export_avi.py` | Exports the generated cycle as an AVI with a fixed viewpoint. |
 | `viewer/index.html` | Viewer page and labels. |
@@ -62,6 +71,14 @@ python part2b.py
 ```
 
 In Spyder, open the required file and run the whole script. Both calculations use NumPy and Matplotlib; Part 2(b) does not require SciPy. The searches print progress and their refined results. For Part 2(a), close the first figures to continue to the separate 3D surface plot if the Matplotlib window blocks the script.
+
+To reproduce the Part 2(b) checks, including its complete search:
+
+```bash
+python verify_part2b.py --full-search
+```
+
+Omit `--full-search` to run the reference-case and physical-limit checks only. The saved JSON distinguishes these modes.
 
 ## Build and share the interactive viewer
 
@@ -97,10 +114,13 @@ The output is `generated/jacket_load_cycle.avi`. If you already ran the builder 
 - Drag and inertia are integrated along the instantaneous submerged length, using the local wave surface. Linear profiles are continued above still water level.
 - Columns use vector horizontal drag. Beams and diagonals retain the independent normal-component drag approximation in the supplied calculation.
 - Member-centreline wetting; no axial drag, shielding or diffraction.
-- Signed member forces are summed at the same instant. Part 2(a) takes the horizontal resultant; Part 2(b) combines vertical drag and inertia with weight and buoyancy to calculate downward foundation compression.
+- Signed member forces are summed at the same instant. Part 2(a) takes the horizontal resultant; Part 2(b) combines vertical drag, inertia and column-base pressure with weight and buoyancy to calculate downward foundation compression.
 
-Part 2(b) additionally assumes an 8000-tonne structural mass and constant SWL buoyancy based on idealised sealed member volumes. The corresponding hydrostatic uplift is assumed available, including at column bases; overlapping volumes at joints are not subtracted. Weight and buoyancy have zero oscillation amplitude. Vertical cross-flow forces on the columns are zero in this model because axial loading is omitted. Both dynamic force terms still use the instantaneous local water surface, rather than fixed SWL or crest integration limits.
+Part 2(b) additionally assumes an 8000-tonne structural mass and constant SWL buoyancy based on idealised sealed member volumes. The default `EXPOSED_BASES=True` gives **B = 24.861303 MN** and assumes water pressure acts on the column undersides. The lower beams use 26 m clear lengths for buoyancy; diagonal-joint overlap remains idealised. Member Morison forces retain the report's centreline geometry. Weight and buoyancy have zero oscillation amplitude. Columns have no vertical cross-flow Morison force in this model, but their base pressures produce vertical forces. Member drag and inertia use the instantaneous local water surface, capped at each member's physical endpoints.
+
+Setting `EXPOSED_BASES=False` removes both the column-base hydrostatic contribution and its oscillatory pressure. This is a different pressure-access assumption, not an extra force to add to the exposed-base result.
 
 The interactive animation uses 12-degree heading spacing, 100 phases per cycle and 129 points along each submerged member. It displays instantaneous load; the static peak surface instead maximizes over phase. The animation's sampled maxima do not replace the finer maximum search in `part2a.py`.
 
 The scientific calculation uses NumPy and Matplotlib. Plotly supplies the rotatable browser chart. The generated Plotly bundle retains its own licence notices; see `THIRD_PARTY_NOTICES.md`.
+

@@ -1,0 +1,171 @@
+{
+  "model": "Report-equation reconstruction with exposed column bases",
+  "phase_step_for_statistics_deg": 0.25,
+  "spatial_points_for_statistics": 2049,
+  "original_author_solver_inspected": false,
+  "buoyancy_N": 24861303.400227655,
+  "current_only": {
+    "upward_force_N": 52125.405405405436,
+    "compression_N": 53566571.19436695
+  },
+  "table10_at_horizontal_headings": {
+    "wave_heading_deg": 179.65,
+    "current_heading_deg": 179.8,
+    "groups": {
+      "Columns": {
+        "drag": {
+          "mean_N": 0.0,
+          "half_range_N": 0.0,
+          "minimum_N": 0.0,
+          "maximum_N": 0.0
+        },
+        "inertia": {
+          "mean_N": 0.0,
+          "half_range_N": 0.0,
+          "minimum_N": 0.0,
+          "maximum_N": 0.0
+        }
+      },
+      "Lower beams along x": {
+        "drag": {
+          "mean_N": 0.0,
+          "half_range_N": 6274.25960047885,
+          "minimum_N": -6274.25960047885,
+          "maximum_N": 6274.25960047885
+        },
+        "inertia": {
+          "mean_N": 0.0,
+          "half_range_N": 25638.93755476029,
+          "minimum_N": -25638.937554760294,
+          "maximum_N": 25638.93755476029
+        }
+      },
+      "Lower beams along y": {
+        "drag": {
+          "mean_N": 0.0,
+          "half_range_N": 5032.711331145034,
+          "minimum_N": -5032.711331145034,
+          "maximum_N": 5032.711331145033
+        },
+        "inertia": {
+          "mean_N": 1.2935035758548313e-12,
+          "half_range_N": 22987.500204819982,
+          "minimum_N": -22987.500204819982,
+          "maximum_N": 22987.500204819982
+        }
+      },
+      "Upper beams": {
+        "drag": {
+          "mean_N": 0.0,
+          "half_range_N": 0.0,
+          "minimum_N": 0.0,
+          "maximum_N": 0.0
+        },
+        "inertia": {
+          "mean_N": 0.0,
+          "half_range_N": 0.0,
+          "minimum_N": 0.0,
+          "maximum_N": 0.0
+        }
+      },
+      "x-z diagonals": {
+        "drag": {
+          "mean_N": 152124.3243146858,
+          "half_range_N": 254642.67373436075,
+          "minimum_N": -15681.271477674854,
+          "maximum_N": 493604.0759910467
+        },
+        "inertia": {
+          "mean_N": -3141.077554406611,
+          "half_range_N": 38908.132642539465,
+          "minimum_N": -39632.97504972898,
+          "maximum_N": 38183.29023534995
+        }
+      },
+      "y-z diagonals": {
+        "drag": {
+          "mean_N": 257.81233583927906,
+          "half_range_N": 27322.187088169634,
+          "minimum_N": -26956.186632114564,
+          "maximum_N": 27688.187544224704
+        },
+        "inertia": {
+          "mean_N": -3141.0772998105067,
+          "half_range_N": 15380.627482745478,
+          "minimum_N": -19938.16548168387,
+          "maximum_N": 10823.089483807085
+        }
+      }
+    },
+    "drag": {
+      "mean_N": 152382.1366505251,
+      "half_range_N": 278716.58780956164,
+      "minimum_N": -37685.73400014275,
+      "maximum_N": 519747.44161898055
+    },
+    "inertia": {
+      "mean_N": -6282.15485421712,
+      "half_range_N": 87310.05950094614,
+      "minimum_N": -99504.51226749479,
+      "maximum_N": 75115.60673439747
+    },
+    "base_pressure": {
+      "mean_N": 0.0,
+      "half_range_N": 1128171.8655939666,
+      "minimum_N": -1128171.8655939666,
+      "maximum_N": 1128171.8655939666
+    },
+    "hydrodynamic": {
+      "mean_N": 146099.98179630798,
+      "half_range_N": 1267316.433503319,
+      "minimum_N": -1071462.1764134462,
+      "maximum_N": 1463170.6905931921
+    },
+    "compression": {
+      "mean_N": 53472596.61797604,
+      "half_range_N": 1267316.4335033186,
+      "minimum_N": 52155525.90917916,
+      "maximum_N": 54690158.776185796
+    }
+  },
+  "reported_vertical_peak_check": {
+    "wave_heading_deg": 135,
+    "current_heading_deg": 135,
+    "phase_deg": 266.5358,
+    "drag": -12141.7176875168,
+    "inertia": 66014.8318901271,
+    "base_pressure": -1131047.6918795353,
+    "hydrodynamic": -1077174.577676925,
+    "compression": 54695871.17744927
+  },
+  "impermeable_reference_check": {
+    "global_search_repeated": false,
+    "wave_heading_deg": 276.73,
+    "current_heading_deg": 285.45,
+    "phase_deg": 95.93,
+    "buoyancy_N": 4644023.701022044,
+    "compression_N": 74415370.68301061
+  },
+  "full_search": {
+    "force": 54695871.16926185,
+    "wave": 135.05,
+    "current": 135.05,
+    "phase": 266.495
+  },
+  "spatial_refinement": {
+    "257": 54695871.27033791,
+    "513": 54695871.192773044,
+    "1025": 54695871.17394204,
+    "2049": 54695871.16926185
+  },
+  "full_search_peak_components": {
+    "drag": -12142.520066225707,
+    "inertia": 66013.45465201566,
+    "base_pressure": -1131045.504075288,
+    "hydrodynamic": -1077174.5694894982,
+    "compression": 54695871.16926185
+  },
+  "checks_passed": true,
+  "part2b_file_sha256": "fd1b068806b5c787d4eb862de842bcd23c7c84040498367c6ad3d24bfd54d637",
+  "search_minus_report_reference_N": -0.008187420666217804
+}

@@ -1,0 +1,58 @@
+Scanning independent wave/current directions and phase...
+Refining candidate 1/3...
+Refining candidate 2/3...
+Refining candidate 3/3...
+
+PART 2(b): LARGEST DOWNWARD FOUNDATION LOAD FOUND
+Column bases: exposed to water pressure
+Compression:      54.6959 MN
+Wave heading:     135.050 degrees
+Current heading:  135.050 degrees
+Phase at origin:  266.495 degrees
+Time:             7.4026 s
+k = 0.036753 1/m; sigma = 0.569514 rad/s
+
+CONTRIBUTIONS AT THAT SAME INSTANT (upwards positive)
+Weight                    -78.4800 MN
+SWL buoyancy               24.8613 MN
+Vertical drag              -0.0121 MN
+Vertical inertia            0.0660 MN
+Column-base pressure       -1.1310 MN
+Compression = W - B - vertical drag - vertical inertia - base pressure.
+
+WHOLE-CYCLE STATISTICS AT THESE FIXED HEADINGS (MN)
+Weight, buoyancy and hydrodynamic forces: upwards positive.
+Compression: downwards positive.
+Contribution                Mean    Semi-range     Minimum     Maximum
+Weight                  -78.4800        0.0000    -78.4800    -78.4800
+SWL buoyancy             24.8613        0.0000     24.8613     24.8613
+Vertical drag             0.1653        0.2694     -0.0284      0.5104
+Vertical inertia         -0.0063        0.0925     -0.1038      0.0813
+Base pressure             0.0000        1.1331     -1.1331      1.1331
+Hydrodynamic total        0.1590        1.2726     -1.0772      1.4681
+Compression              53.4597        1.2726     52.1506     54.6959
+Semi-range = (maximum - minimum)/2; the cycle may be asymmetric.
+
+PHASES OF BOTH SIGNED EXTREMES (degrees at the origin)
+Vertical drag       minimum at  221.50; maximum at   50.00
+Vertical inertia    minimum at  114.25; maximum at  305.25
+Base pressure       minimum at  270.00; maximum at   90.00
+Hydrodynamic total  minimum at  266.50; maximum at   73.50
+Compression         minimum at   73.50; maximum at  266.50
+These cycle statistics use 0.25-degree phase spacing.
+The main maximum above uses the finer search.
+
+DYNAMIC VERTICAL LOAD BY MEMBER GROUP AT THE MAIN MAXIMUM
+Drag + inertia only; upwards positive (MN).
+Columns                     0.0000
+Lower beams along x         0.0240
+Lower beams along y         0.0240
+Upper beams                 0.0000
+x-z diagonals               0.0029
+y-z diagonals               0.0029
+
+SPATIAL ACCURACY CHECK AT THE SAME HEADINGS AND PHASE
+ 257 points/member: 54.6958713 MN
+ 513 points/member: 54.6958712 MN
+1025 points/member: 54.6958712 MN
+2049 points/member: 54.6958712 MN

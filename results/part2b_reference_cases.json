@@ -1,0 +1,62 @@
+{
+  "waves_only_minus_x": {
+    "wave_heading_deg": 180,
+    "current_heading_deg": 0,
+    "current_speed_m_s": 0,
+    "phase_step_deg": 0.25,
+    "spatial_points": 2049,
+    "hydrodynamic": {
+      "mean_N": 22072.332541008625,
+      "half_range_N": 882193.2989506326,
+      "minimum_N": -852578.7827540776,
+      "maximum_N": 911807.8151471877
+    },
+    "compression": {
+      "mean_N": 53596624.26723134,
+      "half_range_N": 882193.2989506349,
+      "minimum_N": 52706888.78462516,
+      "maximum_N": 54471275.38252643
+    },
+    "phase_max_compression_deg": 225.25
+  },
+  "opposing_current": {
+    "wave_heading_deg": 180,
+    "current_heading_deg": 0,
+    "current_speed_m_s": 1.6,
+    "phase_step_deg": 0.25,
+    "spatial_points": 2049,
+    "hydrodynamic": {
+      "mean_N": -85394.44462205919,
+      "half_range_N": 536862.6479834351,
+      "minimum_N": -638713.987907911,
+      "maximum_N": 435011.3080589592
+    },
+    "compression": {
+      "mean_N": 53704091.04439441,
+      "half_range_N": 536862.6479834355,
+      "minimum_N": 53183685.29171339,
+      "maximum_N": 54257410.58768026
+    },
+    "phase_max_compression_deg": 208.25
+  },
+  "following_135": {
+    "wave_heading_deg": 135,
+    "current_heading_deg": 135,
+    "current_speed_m_s": 1.6,
+    "phase_step_deg": 0.25,
+    "spatial_points": 2049,
+    "hydrodynamic": {
+      "mean_N": 159019.0001295953,
+      "half_range_N": 1272614.7765428724,
+      "minimum_N": -1077174.3704564674,
+      "maximum_N": 1468055.1826292775
+    },
+    "compression": {
+      "mean_N": 53459677.59964275,
+      "half_range_N": 1272614.7765428722,
+      "minimum_N": 52150641.41714307,
+      "maximum_N": 54695870.97022881
+    },
+    "phase_max_compression_deg": 266.5
+  }
+}

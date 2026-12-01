@@ -10,9 +10,15 @@ Assumptions retained:
   - Drag AND inertia integrated to the instantaneous local wave surface.
   - Linear kinematics continued above SWL; member-centreline wetting.
   - Constant SWL buoyancy for idealised sealed member volumes.
-  - Hydrostatic uplift is assumed available, including at column bases.
-  - Member-volume overlaps at joints are not subtracted.
-  - No axial loading, lift, shielding, diffraction, or impact loading.
+  - Exposed column bases: hydrostatic uplift AND oscillatory wave pressure.
+  - Lower-beam buoyancy uses a 26 m clear span; residual brace-joint overlap
+    is neglected. Morison integration retains the 30 m centreline spans.
+  - No axial skin friction, lift, shielding, diffraction, or impact loading.
+
+Set EXPOSED_BASES=False for the report's impermeable-contact sensitivity.
+That removes both column-base hydrostatic uplift and dynamic base pressure.
+This is a reconstruction of the equations in the report, not the original
+Part 2(b) author's calculation file. The original Part 2(a) is unchanged.
 
 Headings: direction of travel, from +x towards +y, in degrees.
 Phase: omega*t at the origin. z=0 is SWL; +z is upwards.
@@ -29,6 +35,7 @@ DEPTH, AMPLITUDE, PERIOD = 40.0, 6.0, 10.0
 CURRENT_SPEED = 1.6
 RHO, GRAVITY, CD, CM = 1025.0, 9.81, 1.2, 0.8
 MASS = 8_000_000.0  # 8000 tonnes, expressed in kg
+EXPOSED_BASES = True
 OMEGA = 2.0 * np.pi / PERIOD
 K_SAMPLES = np.linspace(0.0, 0.12, 12001)
 
@@ -37,7 +44,8 @@ K_SAMPLES = np.linspace(0.0, 0.12, 12001)
 # Each row: group, diameter (m), start (x,y,z), end (x,y,z).
 # Sloping/vertical members start at their lower end.
 
-GROUPS = ["Columns", "Horizontal beams", "x-z diagonals", "y-z diagonals"]
+GROUPS = ["Columns", "Lower beams along x", "Lower beams along y",
+          "Upper beams", "x-z diagonals", "y-z diagonals"]
 
 MEMBERS = [
     (0, 4.0, (0, 0, -40), (0, 0, 12)),
@@ -47,33 +55,45 @@ MEMBERS = [
 
     (1, 2.0, (0, 0, -35), (30, 0, -35)),
     (1, 2.0, (0, 30, -35), (30, 30, -35)),
-    (1, 2.0, (0, 0, -35), (0, 30, -35)),
-    (1, 2.0, (30, 0, -35), (30, 30, -35)),
+    (2, 2.0, (0, 0, -35), (0, 30, -35)),
+    (2, 2.0, (30, 0, -35), (30, 30, -35)),
 
-    (1, 2.0, (0, 0, 7), (30, 0, 7)),
-    (1, 2.0, (0, 30, 7), (30, 30, 7)),
-    (1, 2.0, (0, 0, 7), (0, 30, 7)),
-    (1, 2.0, (30, 0, 7), (30, 30, 7)),
+    (3, 2.0, (0, 0, 7), (30, 0, 7)),
+    (3, 2.0, (0, 30, 7), (30, 30, 7)),
+    (3, 2.0, (0, 0, 7), (0, 30, 7)),
+    (3, 2.0, (30, 0, 7), (30, 30, 7)),
 
-    (2, 1.0, (0, 0, -35), (30, 0, 7)),
-    (2, 1.0, (0, 30, -35), (30, 30, 7)),
-    (3, 1.0, (0, 30, -35), (0, 0, 7)),
-    (3, 1.0, (30, 30, -35), (30, 0, 7)),
+    (4, 1.0, (0, 0, -35), (30, 0, 7)),
+    (4, 1.0, (0, 30, -35), (30, 30, 7)),
+    (5, 1.0, (0, 30, -35), (0, 0, 7)),
+    (5, 1.0, (30, 30, -35), (30, 0, 7)),
 ]
 
 WEIGHT = MASS * GRAVITY  # positive magnitude, acting downwards
 swl_volume = 0.0
+COLUMN_DIAMETER = 4.0
+COLUMN_AREA = np.pi * COLUMN_DIAMETER**2 / 4.0
+COLUMN_POSITIONS = np.array([start[:2] for group, _, start, _ in MEMBERS
+                             if group == 0], dtype=float)
 
 for group, diameter, start, end in MEMBERS:
     change = np.array(end, dtype=float) - np.array(start, dtype=float)
     length = np.sqrt(np.sum(change**2))
     if change[2] == 0:
         wet = float(start[2] < 0)
+        # Approximate beam/column overlap for buoyancy only.
+        length = max(0.0, length - COLUMN_DIAMETER)
     else:
         wet = np.clip(-start[2] / change[2], 0.0, 1.0)
     swl_volume += np.pi * diameter**2 / 4.0 * length * wet
 
-BUOYANCY = RHO * GRAVITY * swl_volume  # upwards, constant
+BUOYANCY = RHO * GRAVITY * swl_volume  # exposed-base value, upwards
+COLUMN_BASE_UPLIFT = len(COLUMN_POSITIONS) * RHO * GRAVITY * COLUMN_AREA * DEPTH
+
+
+def constant_buoyancy():
+    """Constant SWL buoyancy for the selected pressure-access assumption."""
+    return BUOYANCY if EXPOSED_BASES else BUOYANCY - COLUMN_BASE_UPLIFT
 
 
 # 3. WAVE NUMBER AND INTRINSIC FREQUENCY -------------------------------
@@ -119,7 +139,9 @@ def submerged_fraction(start_z, rise, start_phase, phase_change, fractions):
     wet = np.zeros_like(start_phase)
     for i in range(len(start_phase)):
         eta = AMPLITUDE * np.sin(start_phase[i] - phase_change * fractions)
-        wet[i] = np.interp(0.0, z - eta, fractions)
+        # End values cap the fraction at the physical member endpoints.
+        # A surface above the upper end gives the full member, not an extension.
+        wet[i] = np.interp(0.0, z - eta, fractions, left=0.0, right=1.0)
     return wet
 
 
@@ -136,11 +158,12 @@ def jacket_forces(wave_heading, current_heading, phases_degrees, n_points):
     direction, current, k, sigma = wave_parameters(wave_heading, current_heading)
     phases = np.deg2rad(np.atleast_1d(phases_degrees))
     fractions = np.linspace(0.0, 1.0, n_points)
-    drag_groups = np.zeros((4, len(phases)))
+    drag_groups = np.zeros((len(GROUPS), len(phases)))
     inertia_groups = np.zeros_like(drag_groups)
 
     for group, diameter, start, end in MEMBERS:
-        # Columns have no vertical cross-flow force. Axial loads are omitted.
+        # Columns have no vertical cross-flow force. Their base-pressure force
+        # is added below, separately from Morison drag and inertia.
         if group == 0:
             continue
 
@@ -175,7 +198,7 @@ def jacket_forces(wave_heading, current_heading, phases_degrees, n_points):
         ay = direction[1] * sigma * U * np.cos(theta)
         az = -sigma * W * np.sin(theta)
 
-        if group == 1:
+        if group in (1, 2, 3):
             nx, ny, nz = 0.0, 0.0, 1.0  # vertical normal to a horizontal beam
         else:
             along = change[:2] / span
@@ -196,11 +219,22 @@ def jacket_forces(wave_heading, current_heading, phases_degrees, n_points):
     drag = np.sum(drag_groups, axis=0)
     inertia = np.sum(inertia_groups, axis=0)
 
-    # D and I are upward-positive. C is downward-positive foundation load.
-    compression = WEIGHT - BUOYANCY - drag - inertia
+    # Pressure is uniform on each column underside in the exposed-base model.
+    base_phases = phases[:, None] - k * (COLUMN_POSITIONS @ direction)[None, :]
+    base_amplitude = RHO * GRAVITY * AMPLITUDE * COLUMN_AREA / np.cosh(k * DEPTH)
+    base_pressure = base_amplitude * np.sum(np.sin(base_phases), axis=1)
+    if not EXPOSED_BASES:
+        base_pressure = np.zeros_like(phases)
+
+    # Hydrodynamic forces are upward-positive; compression is downward-positive.
+    hydrodynamic = drag + inertia + base_pressure
+    compression = WEIGHT - constant_buoyancy() - hydrodynamic
     return {
-        "drag": drag, "inertia": inertia, "compression": compression,
+        "drag": drag, "inertia": inertia, "base_pressure": base_pressure,
+        "hydrodynamic": hydrodynamic, "compression": compression,
+        "drag_groups": drag_groups, "inertia_groups": inertia_groups,
         "groups": drag_groups + inertia_groups, "k": k, "sigma": sigma,
+        "base_amplitude": base_amplitude if EXPOSED_BASES else 0.0,
     }
 
 
@@ -265,6 +299,8 @@ def find_maximum():
 def print_results(best, phases, cycle):
     result = jacket_forces(best["wave"], best["current"], best["phase"], 2049)
     print("\nPART 2(b): LARGEST DOWNWARD FOUNDATION LOAD FOUND")
+    print("Column bases: " + ("exposed to water pressure" if EXPOSED_BASES
+                              else "impermeable contact"))
     print(f"Compression:      {result['compression'][0] / 1e6:.4f} MN")
     print(f"Wave heading:     {best['wave']:.3f} degrees")
     print(f"Current heading:  {best['current']:.3f} degrees")
@@ -273,21 +309,24 @@ def print_results(best, phases, cycle):
     print(f"k = {result['k']:.6f} 1/m; sigma = {result['sigma']:.6f} rad/s")
 
     print("\nCONTRIBUTIONS AT THAT SAME INSTANT (upwards positive)")
-    loads = [("Weight", -WEIGHT), ("SWL buoyancy", BUOYANCY),
+    loads = [("Weight", -WEIGHT), ("SWL buoyancy", constant_buoyancy()),
              ("Vertical drag", result["drag"][0]),
-             ("Vertical inertia", result["inertia"][0])]
+             ("Vertical inertia", result["inertia"][0]),
+             ("Column-base pressure", result["base_pressure"][0])]
     for name, value in loads:
         print(f"{name:<22}{value / 1e6:>12.4f} MN")
-    print("Downward foundation load = W - B - vertical drag - vertical inertia.")
+    print("Compression = W - B - vertical drag - vertical inertia - base pressure.")
 
     print("\nWHOLE-CYCLE STATISTICS AT THESE FIXED HEADINGS (MN)")
-    print("Weight, buoyancy, drag and inertia: upwards positive.")
+    print("Weight, buoyancy and hydrodynamic forces: upwards positive.")
     print("Compression: downwards positive.")
     print(f"{'Contribution':<20}{'Mean':>12}{'Semi-range':>14}{'Minimum':>12}{'Maximum':>12}")
     histories = [("Weight", np.full_like(phases, -WEIGHT)),
-                 ("SWL buoyancy", np.full_like(phases, BUOYANCY)),
+                 ("SWL buoyancy", np.full_like(phases, constant_buoyancy())),
                  ("Vertical drag", cycle["drag"]),
                  ("Vertical inertia", cycle["inertia"]),
+                 ("Base pressure", cycle["base_pressure"]),
+                 ("Hydrodynamic total", cycle["hydrodynamic"]),
                  ("Compression", cycle["compression"])]
     for name, values in histories:
         # Equally spaced phases exclude the repeated 360-degree endpoint.
@@ -321,7 +360,9 @@ def plot_results(best, headings, peak_map, phases, cycle):
     # Repeat the first point only for plotting a closed wave cycle.
     time = np.append(phases, 360.0) / 360.0 * PERIOD
     fig, axes = plt.subplots(3, 1, figsize=(10, 11), layout="constrained")
-    for key, label in [("drag", "Vertical drag"), ("inertia", "Vertical inertia")]:
+    for key, label in [("drag", "Vertical drag"), ("inertia", "Vertical inertia"),
+                       ("base_pressure", "Column-base pressure"),
+                       ("hydrodynamic", "Hydrodynamic total")]:
         values = np.append(cycle[key], cycle[key][0]) / 1e6
         axes[0].plot(time, values, label=label)
     axes[0].axhline(0.0, color="black", linewidth=0.7)
@@ -330,7 +371,7 @@ def plot_results(best, headings, peak_map, phases, cycle):
 
     compression = np.append(cycle["compression"], cycle["compression"][0]) / 1e6
     axes[1].plot(time, compression, label="Foundation compression")
-    axes[1].axhline((WEIGHT - BUOYANCY) / 1e6, linestyle="--", color="grey",
+    axes[1].axhline((WEIGHT - constant_buoyancy()) / 1e6, linestyle="--", color="grey",
                     label="Weight - constant buoyancy")
     axes[1].scatter(best["phase"] / 360.0 * PERIOD, best["force"] / 1e6,
                     color="red", zorder=3, label="Largest compression found")
@@ -355,3 +396,4 @@ if __name__ == "__main__":
     cycle = jacket_forces(best["wave"], best["current"], phases, 513)
     print_results(best, phases, cycle)
     plot_results(best, headings, peak_map, phases, cycle)
+
