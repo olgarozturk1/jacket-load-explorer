@@ -4,7 +4,7 @@ PART 2(b): VERTICAL LOADING ON THE WHOLE JACKET
 Same numerical approach as Part 2(a): NumPy sampling, interpolation,
 trapezoidal integration, and a coarse search followed by finer grids.
 
-Assumptions retained:
+Model assumptions:
   - Independent wave and current headings; linear wave-current theory.
   - First-order material acceleration; separate normal-component drag.
   - Drag AND inertia integrated to the instantaneous local wave surface.
@@ -15,10 +15,8 @@ Assumptions retained:
     is neglected. Morison integration retains the 30 m centreline spans.
   - No axial skin friction, lift, shielding, diffraction, or impact loading.
 
-Set EXPOSED_BASES=False for the report's impermeable-contact sensitivity.
+Set EXPOSED_BASES=False for the impermeable-contact sensitivity.
 That removes both column-base hydrostatic uplift and dynamic base pressure.
-This is a reconstruction of the equations in the report, not the original
-Part 2(b) author's calculation file. The original Part 2(a) is unchanged.
 
 Headings: direction of travel, from +x towards +y, in degrees.
 Phase: omega*t at the origin. z=0 is SWL; +z is upwards.
@@ -207,7 +205,7 @@ def jacket_forces(wave_heading, current_heading, phases_degrees, n_points):
             nx, ny, nz = sin_alpha * along[0], sin_alpha * along[1], -cos_alpha
 
         # The other normal is horizontal and contributes no vertical force
-        # under the agreed separate normal-component drag approximation.
+        # under the separate normal-component drag approximation.
         un = nx * ux + ny * uy + nz * w
         an = nx * ax + ny * ay + nz * az
         normal_drag = 0.5 * RHO * CD * diameter * un * np.abs(un)

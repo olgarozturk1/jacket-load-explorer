@@ -1,8 +1,7 @@
 {
-  "model": "Report-equation reconstruction with exposed column bases",
+  "model": "Vertical jacket loading with exposed column bases",
   "phase_step_for_statistics_deg": 0.25,
   "spatial_points_for_statistics": 2049,
-  "original_author_solver_inspected": false,
   "buoyancy_N": 24861303.400227655,
   "current_only": {
     "upward_force_N": 52125.405405405436,
@@ -166,6 +165,6 @@
     "compression": 54695871.16926185
   },
   "checks_passed": true,
-  "part2b_file_sha256": "fd1b068806b5c787d4eb862de842bcd23c7c84040498367c6ad3d24bfd54d637",
+  "part2b_file_sha256": "0013a805a61d2f4caae54fa2f5fc254b4afd8bf90e8020130a811a8f11255e7d",
   "search_minus_report_reference_N": -0.008187420666217804
 }

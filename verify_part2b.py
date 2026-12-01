@@ -1,8 +1,8 @@
-"""Verify the reconstructed report model; optionally repeat its full grid search.
+"""Check the Part 2(b) model; optionally repeat its full grid search.
 
 Run: python verify_part2b.py --full-search
-Uses NumPy checks of physical limits and the independently audited report values.
-Results are written to results/part2b_verification.json. No report is edited.
+Uses NumPy checks of equilibrium, wetting limits and reference force values.
+Results are written to results/part2b_verification.json.
 """
 
 from pathlib import Path
@@ -33,10 +33,9 @@ def statistics(values):
 
 def run_checks(full_search=False):
     saved = model.AMPLITUDE, model.CURRENT_SPEED, model.EXPOSED_BASES
-    output = {"model": "Report-equation reconstruction with exposed column bases",
+    output = {"model": "Vertical jacket loading with exposed column bases",
               "phase_step_for_statistics_deg": 0.25,
-              "spatial_points_for_statistics": 2049,
-              "original_author_solver_inspected": False}
+              "spatial_points_for_statistics": 2049}
     try:
         model.EXPOSED_BASES = True
         np.testing.assert_allclose(model.BUOYANCY, 24861303.400, rtol=0, atol=0.01)

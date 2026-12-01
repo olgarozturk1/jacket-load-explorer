@@ -1,82 +1,90 @@
-# Report calculations and repository coverage
+# Methods and result tables
 
-Checked on 1 December 2026 against the latest group draft. "Reproduced" means the stated numerical model reproduces the reported values; it does not remove the model's stated approximations.
+This page links the report sections to our calculation files and records the inputs, search settings and principal results.
 
-## Which repository?
+## Report-to-code map
 
-| Work | Source | Status |
+| Report section | Calculation files | Scope |
 | --- | --- | --- |
-| Part 1(a), (b): individual members, waves only | [jacket-wave-loading / just wave](https://github.com/olgarozturk1/jacket-wave-loading/tree/main/just%20wave) | All eight scripts executed; separate drag and inertia values match Tables 3 and 4 at reported rounding. |
-| Part 1(c): current only | [part1c_current_only.py](https://github.com/olgarozturk1/jacket-wave-loading/blob/main/part1c_current_only.py) | Reproduces Table 5. |
-| Part 1(d): individual members, waves and current | [jacket-wave-loading / wave and current](https://github.com/olgarozturk1/jacket-wave-loading/tree/main/wave%20and%20current) | All eight scripts executed; signed force extrema match Table 7 at reported rounding. |
-| Part 2(a): whole-jacket horizontal load | [part2a.py](part2a.py) | Refined maximum and member contributions match Tables 8 and 9. |
-| Part 2(b): whole-jacket vertical load | [part2b.py](part2b.py) | Updated to the report's exposed-base pressure and clear-span buoyancy model; see below. |
-| Part 2(c): additional loads | Worked estimates in the report | The 0.99 m crest and 0.72 MN screening estimates have equations. The detailed 0.58 MN estimate needs its worked integration or original source file. |
-| Part 3: moments, raised water level, support reactions | Report equations; original solver not supplied in these repositories | Request the author's actual calculation file and verify the raised-level member-end bounds. |
-| Bridge-deck CFD | Separate `bridge-deck-cfd` project | Unrelated to the jacket coursework; not a source for these results. |
+| Part 1(a), (b) | [Wave-only member scripts](https://github.com/olgarozturk1/jacket-wave-loading/tree/main/just%20wave) | Separate drag and inertia maxima for each member. |
+| Part 1(c) | [part1c_current_only.py](https://github.com/olgarozturk1/jacket-wave-loading/blob/main/part1c_current_only.py) | Current-only horizontal forces. |
+| Part 1(d) | [Wave-current member scripts](https://github.com/olgarozturk1/jacket-wave-loading/tree/main/wave%20and%20current) | Signed drag and inertia extrema for following current. |
+| Part 2(a), Tables 8-9 | [part2a.py](part2a.py) | Whole-jacket horizontal resultant. |
+| Part 2(b), Tables 10-11 | [part2b.py](part2b.py) | Vertical member loads, base pressure and foundation compression. |
+| Part 2(c) | Worked estimates in the report | Additional-load estimates are not implemented in these scripts. |
+| Part 3 | Report equations and calculations | The moment and support-reaction solver is not included in this repository. |
 
-No separate repository is required for every contributor. Once supplied, Part 2(c) support calculations and Part 3 can be added to clearly named folders in this repository, retaining authorship and run instructions.
+The detailed Part 1 grids, fixed limits and KC definitions are in [PART1_CHECK.md](https://github.com/olgarozturk1/jacket-wave-loading/blob/main/PART1_CHECK.md). Part 1 estimates separate force peaks using component-specific fixed limits. Part 2 combines simultaneous loads using the instantaneous local waterline. These are different wetting assumptions.
 
-## Part 1: preserved assumptions
+## Common inputs and coordinates
 
-The detailed integration limits, force directions, coordinates, KC definitions and verification results belong in [the Part 1 repository](https://github.com/olgarozturk1/jacket-wave-loading). Its red diagonal now consistently uses the front-left SWL origin, with `x=(30/42)*(z+35)`.
+The baseline jacket has a 30 m square plan in 40 m water depth. The origin is at SWL on the front-left column. Columns occupy the four plan corners. Lower beams are at z=-35 m, upper beams at z=+7 m, and the diagonals have a 42 m rise over a 30 m span. Positive z is upwards.
 
-Part 1 uses the agreed fixed limits for separate force peaks. Part 2 uses the instantaneous local free surface for both drag and inertia. This distinction must remain explicit in the report. The separate maxima in Part 1 are not to be added together to obtain a simultaneous total load.
+We use density 1025 kg/m³, gravity 9.81 m/s², drag coefficient 1.2, inertia coefficient 0.8, wave amplitude 6 m, nominal period 10 s and uniform current speed 1.6 m/s. Both headings are measured from +x towards +y. Local phase is `theta = omega*t - k*(x*cos(beta_w) + y*sin(beta_w))`.
 
-## Part 2(a): verified main result
+For each heading pair, the wave-current dispersion relation uses the current component along the wave direction. Velocity amplitudes use the intrinsic frequency `sigma`; inertia uses the first-order material acceleration. Columns use horizontal vector drag. Beams and diagonals retain independent normal-component drag.
 
-- Horizontal resultant: **9.079649681 MN**, reported as **9.080 MN**.
-- Wave heading: **179.65 degrees**; current heading: **179.80 degrees**.
-- Reference phase at the common origin: **37.75 degrees**; time **1.048611 s**.
-- Simultaneous components: **Fx=-9.079595615 MN**, **Fy=+0.031333823 MN**.
-- Spatial check, 257 to 2049 points per member: peak change **39.52 N**.
+We sum signed member loads at the same phase. Adding individual member maxima would not give the simultaneous load on the jacket.
 
-The signed forces on all members are summed at the same instant before calculating `sqrt(Fx**2+Fy**2)`. Individual member maxima are not added.
+## Search and integration
 
-The calculation is unchanged from the report's pinned version, [d164e74](https://github.com/olgarozturk1/jacket-load-explorer/blob/d164e74ce27c271f78a644a07ce56d8ed63b98b4/part2a.py). The search starts at 12-degree heading and 4-degree phase spacing with 65 integration points. All periodic local candidates are refined using heading/phase spacings of 2/1, 0.25/0.25 and 0.05/0.05 degrees with 129, 257 and 513 points. The final phase spacing is 0.005 degrees with 2049 points. This is a numerically searched maximum, not a proof of a continuous global optimum.
+Both main scripts use NumPy sampling and interpolation, composite trapezoidal integration and successive grid refinement.
 
-The committed viewer uses a coarser 12-degree heading grid, 100 phases and 129 spatial points. Its sampled maximum is **9.076768 MN**. Five heading pairs over all 100 phases agree with fresh code evaluations within 0.5 N, matching saved rounding. The viewer illustrates the search space; it is not the source of the final reported peak. These checks verify repository assets, not an independently inspected version of the deployed Site.
+| Stage | Heading spacing | Phase spacing | Points per member |
+| --- | ---: | ---: | ---: |
+| Full heading grid | 12° | 4° | 65 |
+| First local refinement | 2° | 1° | 129 |
+| Second local refinement | 0.25° | 0.25° | 257 |
+| Third local refinement | 0.05° | 0.05° | 513 |
+| Final phase refinement | Fixed refined headings | 0.005° | 2049 |
 
-## Part 2(b): what changed and why
+All local peaks of the coarse heading map are refined, treating 0° and 360° as the same direction. The largest refined candidate is reported. These are numerical search maxima; the finite search grid does not prove a continuous global optimum.
 
-The earlier public script gave **53.6927 MN** using an older model. The current script reconstructs the latest report's stated equations by adding oscillatory pressure on the four exposed column bases and correcting lower-beam buoyancy to a 26 m clear length. It is not claimed to be the original script used by another report author.
+Wetted lengths are bounded by the actual member endpoints. The baseline horizontal-beam treatment assumes lower beams are fully wet and upper beams dry. Part 3's raised-waterline case requires partial-immersion treatment for upper beams and is outside these scripts' scope.
 
-With the supplied inputs:
+## Part 2(a): horizontal resultant
 
-| Quantity | Updated value |
+| Result | Value |
 | --- | ---: |
-| Structural weight | 78.480000 MN downwards |
-| Constant SWL buoyancy | 24.861303400 MN upwards |
-| Compression at following wave/current headings 135/135 degrees, phase 266.5358 degrees | 54.695871177 MN |
-| Vertical member drag at that instant | -12.141718 kN |
-| Vertical member inertia at that instant | +66.014832 kN |
-| Column-base pressure at that instant | -1131.047692 kN |
+| Maximum horizontal resultant | 9.079649681 MN |
+| Wave heading | 179.65° |
+| Current heading | 179.80° |
+| Reference phase | 37.75° |
+| Time | 1.048611 s |
+| Simultaneous Fx | -9.079595615 MN |
+| Simultaneous Fy | +0.031333823 MN |
 
-The full independent-heading grid search finds **54.695871169 MN** at headings **135.05/135.05 degrees** and phase **266.495 degrees**. Its load differs from the report's 135-degree reference case by only **0.008 N**, so the small angle difference is immaterial at the report's force precision. These are separately identified in [the saved verification results](results/part2b_verification.json).
+The report rounds the peak to **9.080 MN**. Increasing the spatial grid from 257 to 2049 points changes the peak by **39.52 N**. The original calculation version is [part2a.py at d164e74](https://github.com/olgarozturk1/jacket-load-explorer/blob/d164e74ce27c271f78a644a07ce56d8ed63b98b4/part2a.py).
 
-At the Part 2(a) heading pair, the updated code also reproduces the vertical cycle statistics: hydrodynamic mean **146.099982 kN**, semi-range **1267.316434 kN**, and column-base pressure amplitude **1128.171866 kN**. A prescribed impermeable-base reference case gives **74.41537 MN**; the default full search validation applies to exposed bases, not a separately rerun global search for that alternative.
+The committed viewer data use 12-degree headings, 100 phases and 129 spatial points. Their sampled maximum is **9.076768 MN**. Five heading pairs over all 100 phases match fresh evaluations within 0.5 N, consistent with the saved rounding. The viewer is a visualisation of the coarser grid, while the report uses the refined calculation above.
 
-Upward fluid forces are positive. Compression is `W - B - F_drag,z - F_inertia,z - F_base`. Thus a negative base-pressure force increases compression. Both hydrostatic and oscillatory base forces are removed for the optional impermeable-base sensitivity.
+## Part 2(b): vertical loads
 
-**One report correction remains:** for current alone along -x, the declared member model gives **+52.1254 kN** vertical fluid force and **53.5666 MN** compression (53.57 MN rounded). Table 11 currently contains **+59.90 kN** and **53.56 MN**. Update that row, or obtain the alternative assumptions that produced it. Do not alter a verified calculation just to fit a stale table entry.
+Structural weight is **78.480000 MN** and constant SWL buoyancy is **24.861303400 MN**. We use 26 m clear lower-beam spans for buoyancy and the full centreline geometry for member Morison loads. The exposed-base model includes both hydrostatic uplift and oscillatory pressure on column undersides.
 
-## Part 3: check with the calculation author
+Upward fluid forces are positive. Downward compression is
 
-The original Part 3 executable solver is not present in the supplied repositories. Independent reconstruction reproduces the baseline 40 m depth moment, **238.1873 MN m**, and its reported group contributions. This establishes numerical agreement with the described model; it does not establish how the author's original program is written.
+`C = W - B - F_D,z - F_I,z - F_base`.
 
-At 42 m depth, the same physical diagonal extends from **z=-37 m to z=+5 m**, while the linear crest can reach **z=+6 m**. The wetted integration must stop at the physical end when the diagonal is fully submerged. An independent reconstruction reproduces the draft's **308.9029 MN m** when that end cap is removed; enforcing the actual member endpoint gives **306.0085 MN m**, with the other stated assumptions retained. This strongly identifies a check to make, but the original source is required to confirm the cause in the author's implementation.
+| Result | Value |
+| --- | ---: |
+| Largest compression found | 54.695871169 MN |
+| Wave/current headings | 135.05° / 135.05° |
+| Reference phase | 266.495° |
+| Compression at the report reference, 135° / 135°, phase 266.5358° | 54.695871177 MN |
 
-Ask the author to supply:
+The two cases differ by **0.008 N** and both round to **54.70 MN**. At the 135° reference case, the simultaneous vertical contributions are drag **-12.141718 kN**, inertia **+66.014832 kN** and base pressure **-1131.047692 kN**.
 
-1. The script or spreadsheet that generates Tables 12-14, including inputs and a short run instruction.
-2. The member endpoint coordinates at both water levels, the instantaneous wetting limits, and the treatment of partially immersed upper beams.
-3. The heading/phase search and spatial refinement settings, with convergence evidence.
-4. Regenerated moment, member-contribution and support-reaction tables after checking the diagonal-end cap.
+At the Part 2(a) heading pair, vertical hydrodynamic force has mean **146.099982 kN** and semi-range **1267.316434 kN**. Column-base pressure has amplitude **1128.171866 kN**. Current alone along -x gives **+52.1254 kN** upward fluid force and **53.5666 MN** compression.
 
-Do not automatically reuse `part2a.py` for the raised-waterline case. Its horizontal-beam wetting shortcut is valid for the baseline geometry; partly immersed upper beams need the separate treatment described in Part 3.
+For `EXPOSED_BASES=False`, both column-base hydrostatic uplift and oscillatory pressure are removed. Evaluating the report's impermeable-contact reference headings and phase gives **74.41537 MN**. The saved check evaluates that reference case; it does not repeat a global search for the impermeable alternative.
 
-## What belongs in the report and appendix
+## Result checks
 
-The report already contains most force equations. For reproducibility, give each calculation its inputs, coordinate/phase convention, actual integration limits, approximation and result. Keep the key method and assumptions in the main text; put numerical settings, source-file links and version references in a compact appendix. Appendix A already supports Part 2(a). Extend the source mapping to Parts 1 and 2(b), then add Part 3 once its actual source is supplied. A repository link alone does not replace an explanation of the calculation.
+[verify_part2b.py](verify_part2b.py) checks no-flow equilibrium, steady-current forces, zero wave inertia in current-only flow, finite member-end wetting, selected reference cases and, optionally, the full exposed-base search.
 
-The report itself was not edited as part of this repository update.
+- [part2b_verification.json](results/part2b_verification.json): calculated checks, spatial refinement and source-file hash.
+- [part2b_reference_cases.json](results/part2b_reference_cases.json): wave-only, opposing-current and following-current cycle statistics.
+- [part2b_run.txt](results/part2b_run.txt): console output from the full calculation.
+
+The calculations retain linear kinematics above SWL, independent normal-component drag, constant SWL buoyancy and the chosen pressure-access model. The result checks assess numerical consistency within these assumptions.

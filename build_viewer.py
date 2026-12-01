@@ -1,7 +1,7 @@
 """Recalculate the animation data and build the interactive browser viewer.
 
 Run this file from Spyder or with: python build_viewer.py
-The force calculations come from the supplied part2a.py, not a second model.
+The viewer uses the force calculations in part2a.py.
 """
 
 from pathlib import Path
@@ -74,3 +74,4 @@ def build_viewer():
 
 if __name__ == "__main__":
     build_viewer()
+
